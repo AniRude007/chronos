@@ -1,0 +1,48 @@
+Build a specialized "Metacognitive Journaling App" focused on temporal granularity. The app is called "Chronos Log".
+
+**Tech Stack:**
+- React (Vite)
+- Tailwind CSS (for styling)
+- Lucide React (for icons)
+- LocalStorage (for data persistence - I want total privacy, no external database yet)
+- Date-fns (for time manipulation)
+
+**Core Concept: "The Breached Structure"**
+The navigation must follow a strict temporal hierarchy, functioning like a file system:
+1.  **Year View:** Shows a grid of months.
+2.  **Month View:** Clicking a month "breaches" into a grid of Days.
+3.  **Day View:** Clicking a day "breaches" into a list of 24 Hour Blocks (00:00 to 23:00).
+4.  **The Entry Block:** Inside an hour block, the user enters text.
+
+**Key Features & UI Requirements:**
+
+1.  **The Interface (Dark Mode Only):**
+    - Aesthetic: Minimalist, Cyberpunk/Terminal vibe. Dark gray backgrounds, monospaced fonts for text inputs.
+    - Sidebar: A "Breadcrumb" navigation (e.g., `2026 > January > 06 > 14:00`) to easily jump back up the hierarchy.
+
+2.  **The Input Mechanism (The "Hour Block"):**
+    - When I click on an hour (e.g., 14:00 - 15:00), it opens a text area.
+    - Features per block:
+        - **Main Input:** Markdown supported text area for thoughts.
+        - **Metacognitive Tags:** A simplistic tag input (e.g., "Anxiety", "Flow State", "High Energy").
+        - **Auto-Save:** Saves to LocalStorage automatically on typing.
+
+3.  **The Dashboard (Home Screen):**
+    - Do not just show the "Year" view on load.
+    - Show the **"Current Hour"** actively. The app should immediately detect the current time and open the input block for *right now*.
+    - Show a "Recent Activity" list on the side.
+
+4.  **Data Export (Crucial Feature):**
+    - Create a "Settings" button with a "Download Data" option.
+    - **Function:** It must traverse the entire LocalStorage JSON tree and flatten it into a clean `.csv` file.
+    - **CSV Columns:** `Date (YYYY-MM-DD)`, `Time_Slot (HH:00)`, `Entry_Text`, `Tags`, `Timestamp_Created`.
+
+**Data Structure Logic:**
+Store data in a structured JSON format in LocalStorage, logically nested or indexed by ID like `entry-2026-01-06-14`.
+
+**Behavior:**
+- The app must be responsive.
+- Transitions between "Breaches" (Year -> Month -> Day) should be smooth.
+- If an hour block is empty, it looks dim. If it has data, it lights up (visual feedback of consistency).
+
+Start by setting up the basic routing/view switching state between Year, Month, Day, and Hour views.
